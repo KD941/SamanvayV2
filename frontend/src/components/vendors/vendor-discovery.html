@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Discovery | Industrial Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ai-glow {
+            box-shadow: 0 0 15px -3px rgba(74, 234, 255, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #141313;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3F444A;
+            border-radius: 2px;
+        }
+        @keyframes pulse-cyan {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .animate-ai-pulse {
+            animation: pulse-cyan 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#2a2a2a",
+                      "primary-fixed": "#e2e2e5",
+                      "secondary-fixed-dim": "#ffb4a3",
+                      "status-high": "#FB923C",
+                      "graphite-border": "#3F444A",
+                      "on-tertiary-container": "#0092a1",
+                      "on-error-container": "#ffdad6",
+                      "status-medium": "#FACC15",
+                      "status-critical": "#F87171",
+                      "status-low": "#60A5FA",
+                      "on-tertiary-fixed": "#001f24",
+                      "outline": "#8f9194",
+                      "on-secondary-container": "#ffa08a",
+                      "tertiary-fixed": "#96f1ff",
+                      "error-container": "#93000a",
+                      "inverse-primary": "#5d5e61",
+                      "on-secondary-fixed-variant": "#8c1900",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-fixed": "#3d0600",
+                      "secondary-container": "#8f1b01",
+                      "primary-container": "#1a1c1e",
+                      "on-primary-fixed": "#1a1c1e",
+                      "on-primary": "#2f3133",
+                      "surface-variant": "#353435",
+                      "error": "#ffb4ab",
+                      "surface-bright": "#3a3939",
+                      "on-background": "#e5e2e1",
+                      "surface-container-lowest": "#0e0e0e",
+                      "graphite-muted": "#2C2F33",
+                      "on-tertiary-fixed-variant": "#004f57",
+                      "surface-container": "#201f1f",
+                      "secondary-fixed": "#ffdad2",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-dim": "#141313",
+                      "on-secondary": "#630f00",
+                      "on-error": "#690005",
+                      "tertiary-fixed-dim": "#2edaee",
+                      "surface-container-low": "#1c1b1b",
+                      "primary-fixed-dim": "#c6c6c9",
+                      "surface-container-highest": "#353435",
+                      "on-surface-variant": "#c5c6ca",
+                      "status-ok": "#4ADE80",
+                      "secondary": "#ffb4a3",
+                      "primary": "#c6c6c9",
+                      "on-primary-fixed-variant": "#454749",
+                      "inverse-on-surface": "#313030",
+                      "tertiary": "#2edaee",
+                      "on-tertiary": "#00363d",
+                      "tertiary-container": "#002024",
+                      "surface": "#141313",
+                      "surface-tint": "#c6c6c9",
+                      "outline-variant": "#44474a",
+                      "on-primary-container": "#838486",
+                      "background": "#141313"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "container-max": "1440px",
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "mono-data": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-caps": ["Geist"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface custom-scrollbar overflow-x-hidden">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-60 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-dim border-r border-graphite-border flex flex-col py-6 z-20">
+<div class="px-6 mb-10">
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">Industrial Intelligence</h1>
+<p class="text-body-sm text-on-surface-variant">Lifecycle Manager</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-body-md font-body-md">Catalog</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="text-body-md font-body-md">Tenders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-primary font-bold border-r-2 border-tertiary-fixed-dim rounded-l-lg group" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span class="text-body-md font-body-md">Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span class="text-body-md font-body-md">Maintenance</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-3 p-3 bg-surface-container-high rounded-xl">
+<img class="w-10 h-10 rounded bg-graphite-muted border border-graphite-border" data-alt="A minimalist industrial logo for a heavy machinery organization, featuring abstract geometric gear shapes in a monochrome graphite and silver color palette against a deep black background. High-end technical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhm-etfJtGzD9eN2SNECwNoC2SqjbIaCNP1WK9YUOjr9jnDc3J63YCXTtC_F1G9tSh65SnErA8PHL3O_Ml9h64sFysRa-mMaHhG0SL9ASPH_SyqamG1TSs8bitLfrH61tQsEAvNXwfMoRehQczQvDOSqaRK2t7j9DD-ceImKk3tz8SBsR0mSEmknwAnB7fvvEimzppCMww-NWszqacFtaBFt-dLYrnuDpOvZWzAV76LP6uD7ZiEa0"/>
+<div class="overflow-hidden">
+<p class="text-label-caps truncate">ORG_INTEL_HQ</p>
+<p class="text-body-sm text-on-surface-variant">Global Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="h-16 fixed top-0 right-0 left-60 z-10 bg-surface dark:bg-surface-container-lowest border-b border-graphite-border flex justify-between items-center px-margin-desktop">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container border-none rounded-lg py-2 pl-10 pr-4 text-body-md focus:ring-1 focus:ring-tertiary-fixed-dim placeholder:text-on-surface-variant/50" placeholder="Search Vendor DNA, Machinery Specs, or RFQs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant hover:text-primary cursor-pointer transition-all duration-200 ease-in-out text-label-caps" href="#">Buyer</a>
+<a class="text-tertiary-fixed-dim border-b-2 border-tertiary-fixed-dim pb-1 cursor-pointer transition-all duration-200 ease-in-out text-label-caps" href="#">Vendor</a>
+<a class="text-on-surface-variant hover:text-primary cursor-pointer transition-all duration-200 ease-in-out text-label-caps" href="#">Admin</a>
+</div>
+<div class="flex items-center gap-4 border-l border-graphite-border pl-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-graphite-border cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior industrial procurement manager with a confident expression, wearing high-tech glasses. The background is a clean, dark-themed industrial workspace with subtle blue ambient lighting. Cinematic quality, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuAQD-e6yirB3014FGSSUaqZVEXkji3DevF-QJ6-jfoWgP9gduu8w1Sngd3ffN2hvU_1hAGcpAAT8satQLu8RdXQfo4cCenF77q3gu1cMoWjgfOChkQL-iYyb5kbdUvH2ygAfVj97qz-RiG0c_aX66TZfXDG_OyZkr0gTB2Sw3p_ZSSTVYXbZelpTPKzkN4eGrqe7-5wJyQgg3SS4xiB_uSCWDFyiw6DG9nRj0Vz-SYCP3kH5k5TE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-60 pt-16 min-h-screen">
+<div class="p-margin-desktop max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-label-caps text-tertiary-fixed-dim animate-ai-pulse">✧ DISCOVERY ENGINE ACTIVE</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg">Vendor Matching <span class="text-on-surface-variant font-normal">/ Heavy Machinery</span></h2>
+</div>
+<div class="flex gap-3">
+<button class="bg-graphite-muted border border-graphite-border text-on-surface px-4 py-2 flex items-center gap-2 hover:bg-surface-container-high transition-colors text-body-md rounded-lg">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Parameters
+                    </button>
+<button class="bg-secondary-container text-on-secondary px-4 py-2 flex items-center gap-2 hover:opacity-90 transition-opacity font-bold text-body-md rounded-lg">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+                        Initiate Bulk RFQ
+                    </button>
+</div>
+</div>
+<!-- Bento Grid - Filters and Active Discovery -->
+<div class="grid grid-cols-12 gap-6 mb-12">
+<!-- AI Reasoning Insight Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container border-l-4 border-tertiary-fixed-dim p-6 rounded-lg relative overflow-hidden ai-glow">
+
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">psychology</span>
+<span class="text-label-caps text-on-surface">AI MATCH REASONING</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-4 leading-relaxed">
+                            Currently optimizing for <span class="text-on-surface font-bold">Tier 1 Reliability</span> and <span class="text-on-surface font-bold">Proximity to Gujarat Logistics Hub</span>. Weights adjusted based on recent supply chain disruptions in the northern corridor.
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-tertiary-container/50 border border-tertiary-fixed-dim/30 px-2 py-1 text-label-caps text-tertiary-fixed-dim rounded">89% CONFIDENCE</span>
+<span class="bg-graphite-muted px-2 py-1 text-label-caps text-on-surface-variant rounded">DYNAMIC RE-RANKING</span>
+</div>
+</div>
+</div>
+<!-- Active Filters -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container border border-graphite-border p-6 rounded-lg">
+<div class="grid grid-cols-3 gap-6">
+<div>
+<p class="text-label-caps text-on-surface-variant mb-2">MACHINERY CATEGORY</p>
+<div class="flex items-center justify-between p-2 bg-background border border-graphite-border rounded text-body-md">
+<span>CNC Milling Centers</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div>
+<p class="text-label-caps text-on-surface-variant mb-2">COMPLIANCE STRATA</p>
+<div class="flex items-center justify-between p-2 bg-background border border-graphite-border rounded text-body-md">
+<span>CE, ISO 9001:2015</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div>
+<p class="text-label-caps text-on-surface-variant mb-2">MAX LEAD TIME</p>
+<div class="flex items-center justify-between p-2 bg-background border border-graphite-border rounded text-body-md">
+<span>&lt; 45 Days</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-graphite-border flex gap-2">
+<span class="bg-secondary-container/20 border border-secondary-container text-secondary px-3 py-1 text-body-sm rounded-full flex items-center gap-2">
+                            Gujarat Region <button class="material-symbols-outlined text-xs">close</button>
+</span>
+<span class="bg-surface-container-high border border-graphite-border text-on-surface-variant px-3 py-1 text-body-sm rounded-full flex items-center gap-2">
+                            In-Stock Only <button class="material-symbols-outlined text-xs">close</button>
+</span>
+</div>
+</div>
+</div>
+<!-- Vendor Cards List -->
+<div class="space-y-4">
+<!-- Vendor Card 1 -->
+<div class="bg-surface-container border border-graphite-border rounded-lg p-6 flex flex-col md:flex-row gap-6 hover:border-tertiary-fixed-dim transition-all duration-300 group">
+<div class="w-full md:w-48 h-32 rounded bg-graphite-muted border border-graphite-border overflow-hidden shrink-0">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A wide-angle, high-contrast photograph of a state-of-the-art automated manufacturing floor with rows of robotic arms and CNC machines. The lighting is cold blue and sterile, capturing a high-tech industrial atmosphere. Architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD08S6l5IW9bl-c5g04zwPLxYAQQuf92m7pVXHwRoSVp3oA101bijQG6HoNnr5OXcDaC13bkgWI3w-dH1065PNqmflyQd7TYT8sS2Kf4EJiU1XEtPdE_eUkTUhM1IHFdzXcp7wbqOKifcmVl-VRPUZPnw1qQbHytHXaPpNWv9ARugA8Tp5nWA1bBd-QASQFfIXGTMlyjiDjtkVFZgBXL4EZ3n_xH9GywRZ6cRVsgHyOTBHG-p93E4s"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="text-headline-md font-headline-md mb-1">Precision Dynamics Ltd.</h3>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> Ahmedabad, India
+                                    </span>
+<span class="text-graphite-border">|</span>
+<span class="flex items-center gap-1 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">verified</span> Preferred Tier 1
+                                    </span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-headline-lg font-headline-lg text-tertiary leading-none">98.4%</div>
+<div class="text-label-caps text-on-surface-variant">MATCH SCORE</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<!-- AI Badges -->
+<div class="flex items-center gap-1 px-2 py-1 bg-tertiary-container/30 border border-tertiary-fixed-dim/40 rounded text-label-caps text-tertiary-fixed-dim ai-glow" title="High Prediction Confidence">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                CE CERTIFIED
+                            </div>
+<div class="flex items-center gap-1 px-2 py-1 bg-tertiary-container/30 border border-tertiary-fixed-dim/40 rounded text-label-caps text-tertiary-fixed-dim" title="High Prediction Confidence">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                GUJARAT HUB
+                            </div>
+<!-- System Facts -->
+<div class="flex items-center gap-1 px-2 py-1 bg-graphite-muted border border-graphite-border rounded text-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">calendar_today</span>
+                                30D LEAD TIME
+                            </div>
+<div class="flex items-center gap-1 px-2 py-1 bg-graphite-muted border border-graphite-border rounded text-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">payments</span>
+                                NET-60 TERMS
+                            </div>
+</div>
+</div>
+<div class="w-full md:w-64 border-l border-graphite-border pl-0 md:pl-6 flex flex-col justify-between">
+<div>
+<p class="text-label-caps text-on-surface-variant mb-2">RISK ASSESSMENT</p>
+<div class="flex items-center gap-2">
+<div class="h-1.5 flex-1 bg-graphite-muted rounded-full overflow-hidden">
+<div class="h-full bg-status-ok w-[92%]"></div>
+</div>
+<span class="text-body-sm font-bold text-status-ok">LOW</span>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary text-on-primary py-2 font-bold text-body-md rounded hover:bg-white transition-colors">
+                            View Deep Report
+                        </button>
+</div>
+</div>
+<!-- Vendor Card 2 -->
+<div class="bg-surface-container border border-graphite-border rounded-lg p-6 flex flex-col md:flex-row gap-6 hover:border-tertiary-fixed-dim transition-all duration-300 group">
+<div class="w-full md:w-48 h-32 rounded bg-graphite-muted border border-graphite-border overflow-hidden shrink-0">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A close-up of heavy industrial milling components, polished steel surfaces reflecting fluorescent laboratory lights. The focus is sharp on the mechanical textures. Minimalist industrial photography with a focus on precision and material quality. Monochrome with subtle cyan highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3uwpQK-nVjvV-CBQ496WcUjbAIwQJkmD4e3kDLNbhBW7R-b-1s98icWju_2cugbP0JcZLeLE_MfEWiGz4dacvhuWy7foTuKl0CBrdk7zQoruU_0iXsIqyj4bGyKHIgiop0oNHdn9tS7nHmnAVFfxyp0gnN2svtTEmMxWxiV0NMsEXUE23xOriYNNnsa6W4HUjzl7pDospG_OGwZTvCLzQfVdJF5OzAFw-f2upM9W36NnD_cDs5Vs"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="text-headline-md font-headline-md mb-1">Titan Forge Systems</h3>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> Pune, India
+                                    </span>
+<span class="text-graphite-border">|</span>
+<span class="flex items-center gap-1 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">history</span> Legacy Partner
+                                    </span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-headline-lg font-headline-lg text-primary leading-none">82.1%</div>
+<div class="text-label-caps text-on-surface-variant">MATCH SCORE</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<div class="flex items-center gap-1 px-2 py-1 bg-tertiary-container/30 border border-tertiary-fixed-dim/40 rounded text-label-caps text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                ISO 14001
+                            </div>
+<div class="flex items-center gap-1 px-2 py-1 bg-error-container/20 border border-status-critical/30 rounded text-label-caps text-status-critical">
+<span class="material-symbols-outlined text-xs">warning</span>
+                                LOGISTICS DELAY RISK
+                            </div>
+<div class="flex items-center gap-1 px-2 py-1 bg-graphite-muted border border-graphite-border rounded text-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">calendar_today</span>
+                                60D LEAD TIME
+                            </div>
+</div>
+</div>
+<div class="w-full md:w-64 border-l border-graphite-border pl-0 md:pl-6 flex flex-col justify-between">
+<div>
+<p class="text-label-caps text-on-surface-variant mb-2">RISK ASSESSMENT</p>
+<div class="flex items-center gap-2">
+<div class="h-1.5 flex-1 bg-graphite-muted rounded-full overflow-hidden">
+<div class="h-full bg-status-medium w-[65%]"></div>
+</div>
+<span class="text-body-sm font-bold text-status-medium">MEDIUM</span>
+</div>
+</div>
+<button class="w-full mt-4 bg-graphite-muted border border-graphite-border text-on-surface py-2 font-bold text-body-md rounded hover:bg-surface-container-high transition-colors">
+                            View Deep Report
+                        </button>
+</div>
+</div>
+<!-- Vendor Card 3 -->
+<div class="bg-surface-container border border-graphite-border rounded-lg p-6 flex flex-col md:flex-row gap-6 hover:border-tertiary-fixed-dim transition-all duration-300 group opacity-80">
+<div class="w-full md:w-48 h-32 rounded bg-graphite-muted border border-graphite-border overflow-hidden shrink-0">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="An industrial warehouse interior showing stacked wooden crates and metal shipping containers under dim, warm overhead lights. The atmosphere is functional and gritty. Dramatic shadows create depth. Industrial logistics aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC9QK5jZOhT04PTYaWxHxLZg2_2D-aDfo4jQ8Eq7cExrSsWzSghiuPId5Bv3V9hxIik5vdzYSP3R-pgIEWw8BqGPVDn_3E-XenhxzvagplU8879qG4aE2qvHIWHaoPvJUEXgHNxIbL_l9fkatm2GH4yUCsG-aHyuPVr67rSIWQ9EWkaHePskoAoMpUCsZXFmvTJnJ8lmAOlIotygFcZvosuOhpSADJYQPSJ8PgSiWmH1-UhUJMxWk"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="text-headline-md font-headline-md mb-1">Apex Industrial Corp</h3>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> Bangalore, India
+                                    </span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-headline-lg font-headline-lg text-on-surface-variant opacity-50 leading-none">64.5%</div>
+<div class="text-label-caps text-on-surface-variant">MATCH SCORE</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<div class="flex items-center gap-1 px-2 py-1 bg-error-container/40 border border-status-critical rounded text-label-caps text-status-critical">
+<span class="material-symbols-outlined text-xs">error</span>
+                                CRITICAL: COMPLIANCE GAP
+                            </div>
+<div class="flex items-center gap-1 px-2 py-1 bg-graphite-muted border border-graphite-border rounded text-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">calendar_today</span>
+                                90D LEAD TIME
+                            </div>
+</div>
+</div>
+<div class="w-full md:w-64 border-l border-graphite-border pl-0 md:pl-6 flex flex-col justify-between">
+<div>
+<p class="text-label-caps text-on-surface-variant mb-2">RISK ASSESSMENT</p>
+<div class="flex items-center gap-2">
+<div class="h-1.5 flex-1 bg-graphite-muted rounded-full overflow-hidden">
+<div class="h-full bg-status-critical w-[35%]"></div>
+</div>
+<span class="text-body-sm font-bold text-status-critical">HIGH</span>
+</div>
+</div>
+<button class="w-full mt-4 bg-graphite-muted border border-graphite-border text-on-surface-variant/50 py-2 font-bold text-body-md rounded cursor-not-allowed">
+                            Report Restricted
+                        </button>
+</div>
+</div>
+</div>
+<!-- Footer Pagination/Status -->
+<div class="mt-8 pt-6 border-t border-graphite-border flex justify-between items-center">
+<p class="text-body-sm text-on-surface-variant">Showing 3 of 124 eligible industrial vendors</p>
+<div class="flex gap-2">
+<button class="p-2 border border-graphite-border rounded hover:bg-surface-container-high material-symbols-outlined text-sm">chevron_left</button>
+<button class="px-3 py-1 bg-primary text-on-primary rounded text-body-sm font-bold">1</button>
+<button class="px-3 py-1 border border-graphite-border text-on-surface rounded text-body-sm hover:bg-surface-container-high">2</button>
+<button class="px-3 py-1 border border-graphite-border text-on-surface rounded text-body-sm hover:bg-surface-container-high">3</button>
+<button class="p-2 border border-graphite-border rounded hover:bg-surface-container-high material-symbols-outlined text-sm">chevron_right</button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Contextual -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-tertiary-fixed-dim text-on-tertiary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95 group z-30 ai-glow">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">chat_spark</span>
+<div class="absolute right-16 bg-surface-container-high border border-tertiary-fixed-dim px-4 py-2 rounded-lg text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            ASK VENDOR ANALYST
+        </div>
+</button>
+<script>
+        // Simple micro-interaction for active nav states if clicked
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('bg-primary-container', 'text-primary', 'font-bold', 'border-r-2', 'border-tertiary-fixed-dim');
+                    l.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+                });
+                link.classList.add('bg-primary-container', 'text-primary', 'font-bold', 'border-r-2', 'border-tertiary-fixed-dim');
+                link.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+            });
+        });
+    </script>
+</body></html>

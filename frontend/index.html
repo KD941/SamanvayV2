@@ -1,0 +1,127 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samanvay — Industrial Intelligence Hub</title>
+    <meta name="description" content="Samanvay is the world's first industrial intelligence hub powered by AMD Instinct™ MI300X. Deploy heavy-duty AI decision models across procurement, logistics, and field operations." />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#2a2a2a",
+              "primary-fixed": "#e2e2e5",
+              "secondary-fixed-dim": "#ffb4a3",
+              "status-high": "#FB923C",
+              "graphite-border": "#3F444A",
+              "on-tertiary-container": "#0092a1",
+              "on-error-container": "#ffdad6",
+              "status-medium": "#FACC15",
+              "status-critical": "#F87171",
+              "status-low": "#60A5FA",
+              "on-tertiary-fixed": "#001f24",
+              "outline": "#8f9194",
+              "on-secondary-container": "#ffa08a",
+              "tertiary-fixed": "#96f1ff",
+              "error-container": "#93000a",
+              "inverse-primary": "#5d5e61",
+              "on-secondary-fixed-variant": "#8c1900",
+              "on-surface": "#e5e2e1",
+              "on-secondary-fixed": "#3d0600",
+              "secondary-container": "#8f1b01",
+              "primary-container": "#1a1c1e",
+              "on-primary-fixed": "#1a1c1e",
+              "on-primary": "#2f3133",
+              "surface-variant": "#353435",
+              "error": "#ffb4ab",
+              "surface-bright": "#3a3939",
+              "on-background": "#e5e2e1",
+              "surface-container-lowest": "#0e0e0e",
+              "graphite-muted": "#2C2F33",
+              "on-tertiary-fixed-variant": "#004f57",
+              "surface-container": "#201f1f",
+              "secondary-fixed": "#ffdad2",
+              "inverse-surface": "#e5e2e1",
+              "surface-dim": "#141313",
+              "on-secondary": "#630f00",
+              "on-error": "#690005",
+              "tertiary-fixed-dim": "#2edaee",
+              "surface-container-low": "#1c1b1b",
+              "primary-fixed-dim": "#c6c6c9",
+              "surface-container-highest": "#353435",
+              "on-surface-variant": "#c5c6ca",
+              "status-ok": "#4ADE80",
+              "secondary": "#ffb4a3",
+              "primary": "#c6c6c9",
+              "on-primary-fixed-variant": "#454749",
+              "inverse-on-surface": "#313030",
+              "tertiary": "#2edaee",
+              "on-tertiary": "#00363d",
+              "tertiary-container": "#002024",
+              "surface": "#141313",
+              "surface-tint": "#c6c6c9",
+              "outline-variant": "#44474a",
+              "on-primary-container": "#838486",
+              "background": "#141313"
+            },
+            borderRadius: {
+              "DEFAULT": "0.125rem",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "full": "0.75rem"
+            },
+            spacing: {
+              "margin-desktop": "32px",
+              "container-max": "1440px",
+              "unit": "4px",
+              "margin-mobile": "16px",
+              "gutter": "16px"
+            },
+            fontFamily: {
+              "headline-lg-mobile": ["Geist"],
+              "headline-md": ["Geist"],
+              "headline-lg": ["Geist"],
+              "mono-data": ["Geist"],
+              "body-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "label-caps": ["Geist"],
+              "body-sm": ["Inter"]
+            },
+            fontSize: {
+              "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+              "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+              "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }],
+              "mono-data": ["13px", { lineHeight: "18px", fontWeight: "500" }],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "label-caps": ["11px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700" }],
+              "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }]
+            },
+            maxWidth: {
+              "container-max": "1440px"
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
