@@ -1,16 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
-/**
- * Samanvay — Industrial Intelligence Hub
- * Landing Page
- *
- * Translated from Stitch project 727538597813770105
- * Screen: Samanvay — Landing Page (91b7845242ed4a80af540118a5bf542b)
- */
-
-// ─── Sub-components ──────────────────────────────────────────────────────────
-
 function Navbar() {
   const navigate = useNavigate();
 
@@ -25,7 +15,7 @@ function Navbar() {
           <a className="text-label-caps font-label-caps text-tertiary-fixed-dim border-b-2 border-tertiary-fixed-dim pb-1 transition-all duration-200" href="#">
             INDUSTRIAL
           </a>
-          <a className="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-all duration-200" href="#">
+          <a className="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-all duration-200" href="/dashboard">
             SOLUTIONS
           </a>
           <a className="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-all duration-200" href="#">

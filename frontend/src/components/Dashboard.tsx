@@ -260,9 +260,8 @@ function MachineListItem({
   return (
     <div
       onClick={onClick}
-      className={`p-4 hover:bg-surface-container-highest transition-colors cursor-pointer border-l-4 ${machine.borderColor} ${
-        selected ? "bg-surface-container-highest" : ""
-      }`}
+      className={`p-4 hover:bg-surface-container-highest transition-colors cursor-pointer border-l-4 ${machine.borderColor} ${selected ? "bg-surface-container-highest" : ""
+        }`}
     >
       <div className="flex justify-between items-start mb-2">
         <h3 className="font-bold text-on-surface">{machine.name}</h3>
@@ -472,11 +471,10 @@ function PartsChecklist() {
             }
           >
             <div
-              className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${
-                checked[i]
+              className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${checked[i]
                   ? "border-tertiary bg-tertiary/10"
                   : "border-graphite-border group-hover:border-tertiary"
-              }`}
+                }`}
             >
               {checked[i] && (
                 <span
@@ -489,16 +487,14 @@ function PartsChecklist() {
             </div>
             <div className="flex-1">
               <p
-                className={`text-body-md font-bold ${
-                  checked[i] ? "text-on-surface" : "text-on-surface-variant"
-                }`}
+                className={`text-body-md font-bold ${checked[i] ? "text-on-surface" : "text-on-surface-variant"
+                  }`}
               >
                 {part.name}
               </p>
               <p
-                className={`text-[10px] ${
-                  part.subColor ?? "text-on-surface-variant"
-                }`}
+                className={`text-[10px] ${part.subColor ?? "text-on-surface-variant"
+                  }`}
               >
                 {part.sub}
               </p>
@@ -592,74 +588,74 @@ function DashboardView() {
 
   return (
     <div className="p-8 min-h-screen relative">
-        {/* Page header */}
-        <div className="flex justify-between items-end mb-8">
-          <div>
-            <h2 className="text-headline-lg font-headline-lg text-on-surface">
-              Predictive Health Dashboard
-            </h2>
-            <p className="text-body-md text-on-surface-variant">
-              Real-time inference models across 12 active assembly lines.
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <button className="flex items-center gap-2 px-4 py-2 border border-graphite-border rounded hover:bg-surface-container-high transition-colors text-label-caps font-label-caps">
-              <span className="material-symbols-outlined text-[18px]">
-                download
-              </span>{" "}
-              Export Report
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-secondary-container text-secondary-fixed border border-secondary-container rounded hover:brightness-110 transition-all text-label-caps font-label-caps">
-              <span className="material-symbols-outlined text-[18px]">
-                bolt
-              </span>{" "}
-              Run Diagnostics
-            </button>
-          </div>
+      {/* Page header */}
+      <div className="flex justify-between items-end mb-8">
+        <div>
+          <h2 className="text-headline-lg font-headline-lg text-on-surface">
+            Predictive Health Dashboard
+          </h2>
+          <p className="text-body-md text-on-surface-variant">
+            Real-time inference models across 12 active assembly lines.
+          </p>
         </div>
+        <div className="flex gap-3">
+          <button className="flex items-center gap-2 px-4 py-2 border border-graphite-border rounded hover:bg-surface-container-high transition-colors text-label-caps font-label-caps">
+            <span className="material-symbols-outlined text-[18px]">
+              download
+            </span>{" "}
+            Export Report
+          </button>
+          <button className="flex items-center gap-2 px-4 py-2 bg-secondary-container text-secondary-fixed border border-secondary-container rounded hover:brightness-110 transition-all text-label-caps font-label-caps">
+            <span className="material-symbols-outlined text-[18px]">
+              bolt
+            </span>{" "}
+            Run Diagnostics
+          </button>
+        </div>
+      </div>
 
-        {/* Dashboard grid */}
-        <div className="grid grid-cols-12 gap-6">
-          {/* ── Left: Machine list ── */}
-          <div className="col-span-12 lg:col-span-4 space-y-6">
-            <div className="bg-graphite-muted rounded-lg border border-graphite-border overflow-hidden">
-              <div className="px-4 py-3 border-b border-graphite-border flex justify-between items-center bg-surface-container-high">
-                <span className="text-label-caps font-label-caps">
-                  System Status Hierarchy
-                </span>
-                <span className="material-symbols-outlined text-on-surface-variant text-[18px]">
-                  filter_list
-                </span>
-              </div>
-              <div className="divide-y divide-graphite-border h-[600px] overflow-y-auto">
-                {MACHINES.map((m) => (
-                  <MachineListItem
-                    key={m.id}
-                    machine={m}
-                    selected={selectedMachine === m.id}
-                    onClick={() => setSelectedMachine(m.id)}
-                  />
-                ))}
-              </div>
+      {/* Dashboard grid */}
+      <div className="grid grid-cols-12 gap-6">
+        {/* ── Left: Machine list ── */}
+        <div className="col-span-12 lg:col-span-4 space-y-6">
+          <div className="bg-graphite-muted rounded-lg border border-graphite-border overflow-hidden">
+            <div className="px-4 py-3 border-b border-graphite-border flex justify-between items-center bg-surface-container-high">
+              <span className="text-label-caps font-label-caps">
+                System Status Hierarchy
+              </span>
+              <span className="material-symbols-outlined text-on-surface-variant text-[18px]">
+                filter_list
+              </span>
             </div>
-          </div>
-
-          {/* ── Right: Data visualizations ── */}
-          <div className="col-span-12 lg:col-span-8 space-y-6">
-            <AIReasoningCard confidence={confidence} />
-            <TelemetryChart />
-
-            {/* Work order + parts grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <WorkOrderCard />
-              <PartsChecklist />
+            <div className="divide-y divide-graphite-border h-[600px] overflow-y-auto">
+              {MACHINES.map((m) => (
+                <MachineListItem
+                  key={m.id}
+                  machine={m}
+                  selected={selectedMachine === m.id}
+                  onClick={() => setSelectedMachine(m.id)}
+                />
+              ))}
             </div>
           </div>
         </div>
 
+        {/* ── Right: Data visualizations ── */}
+        <div className="col-span-12 lg:col-span-8 space-y-6">
+          <AIReasoningCard confidence={confidence} />
+          <TelemetryChart />
+
+          {/* Work order + parts grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <WorkOrderCard />
+            <PartsChecklist />
+          </div>
+        </div>
+      </div>
+      <div>
         {/* Inference history */}
         <InferenceHistoryTable />
-        </div>
+      </div>
 
       <button className="fixed bottom-8 right-8 w-14 h-14 bg-status-high text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-30">
         <span
